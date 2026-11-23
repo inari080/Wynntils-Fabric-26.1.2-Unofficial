@@ -20,14 +20,15 @@ import com.wynntils.mc.event.SetLocalPlayerVehicleEvent;
 import com.wynntils.mc.event.TickEvent;
 import com.wynntils.mc.event.UseItemEvent;
 import com.wynntils.models.items.items.game.MountItem;
-import com.wynntils.models.mount.actionbar.matchers.MountEnergySegmentMatcher;
-import com.wynntils.models.mount.actionbar.segments.MountEnergySegment;
+import com.wynntils.models.mount.actionbar.matchers.MountTraitsSegmentMatcher;
+import com.wynntils.models.mount.actionbar.segments.MountTraitsSegment;
 import com.wynntils.models.mount.event.MountEvent;
 import com.wynntils.models.mount.type.ColorType;
 import com.wynntils.models.mount.type.MountChoice;
 import com.wynntils.models.mount.type.MountColorInfo;
 import com.wynntils.models.mount.type.MountColorType;
 import com.wynntils.models.mount.type.MountType;
+import com.wynntils.models.timetrials.event.TimeTrialEvent;
 import com.wynntils.models.worlds.event.WorldStateEvent;
 import com.wynntils.utils.mc.McUtils;
 import com.wynntils.utils.mc.MouseUtils;
@@ -37,11 +38,14 @@ import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NavigableMap;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -51,20 +55,32 @@ public final class MountModel extends Model {
     // How long we wait before assuming mount failure
     private static final int MOUNT_TIME_TICKS = 10;
 
+    public static final NavigableMap<Integer, TextColor> POTENTIAL_COLOR_MAP = new TreeMap<>(Map.of(
+            240, TextColor.fromLegacyFormat(ChatFormatting.RED),
+            555, TextColor.fromLegacyFormat(ChatFormatting.GOLD),
+            870, TextColor.fromLegacyFormat(ChatFormatting.YELLOW),
+            1185, TextColor.fromLegacyFormat(ChatFormatting.GREEN),
+            1500, TextColor.fromLegacyFormat(ChatFormatting.AQUA)));
+
+    private boolean hideMountTraits;
+
     private Map<String, MountColorInfo> mountColors = new HashMap<>();
 
     // Parsed from the UI element so is not as accurate as the item tooltip
     private CappedValue currentMountEnergy = CappedValue.EMPTY;
 
-    private boolean hideMountEnergy = false;
+    private CappedValue currentMountToughness = CappedValue.EMPTY;
+
     private int summonTick = -1;
+    private int dismountTick = -1;
     private MountType expectedMountType = null;
     private Optional<MountType> currentMountType = Optional.empty();
+    private Optional<MountType> previousMountType = Optional.empty();
 
     public MountModel() {
         super(List.of());
 
-        Handlers.ActionBar.registerSegment(new MountEnergySegmentMatcher());
+        Handlers.ActionBar.registerSegment(new MountTraitsSegmentMatcher());
     }
 
     @Override
@@ -102,6 +118,10 @@ public final class MountModel extends Model {
             summonTick = -1;
             expectedMountType = null;
         }
+
+        if (dismountTick != -1 && currentTick > dismountTick) {
+            dismountTick = -1;
+        }
     }
 
     @SubscribeEvent
@@ -109,13 +129,43 @@ public final class MountModel extends Model {
         if (!Models.WorldState.onWorld()) return;
 
         if (event.getVehicle() == null && currentMountType.isPresent()) {
+            previousMountType = currentMountType;
             currentMountType = Optional.empty();
             WynntilsMod.postEvent(new MountEvent.Dismount());
+            dismountTick = McUtils.player().tickCount;
         } else if (summonTick != -1) {
             currentMountType = Optional.of(expectedMountType);
             expectedMountType = null;
-            WynntilsMod.postEvent(new MountEvent.Mount(currentMountType.get()));
+            WynntilsMod.postEvent(new MountEvent.Mount(currentMountType.get(), true));
+        } else if (McUtils.player().tickCount == dismountTick && previousMountType.isPresent()) {
+            currentMountType = previousMountType;
+            previousMountType = Optional.empty();
+            WynntilsMod.postEvent(new MountEvent.Mount(currentMountType.get(), false));
         }
+    }
+
+    @SubscribeEvent
+    public void onTimeTrialReady(TimeTrialEvent.Ready event) {
+        currentMountType = Optional.of(Models.TimeTrial.getCurrentTrialMountType());
+        WynntilsMod.postEvent(new MountEvent.Mount(currentMountType.get(), true));
+    }
+
+    @SubscribeEvent
+    public void onTimeTrialResume(TimeTrialEvent.Resumed event) {
+        currentMountType = Optional.of(Models.TimeTrial.getCurrentTrialMountType());
+        WynntilsMod.postEvent(new MountEvent.Mount(currentMountType.get(), true));
+    }
+
+    @SubscribeEvent
+    public void onTimeTrialCleared(TimeTrialEvent.Cleared event) {
+        currentMountType = Optional.empty();
+        WynntilsMod.postEvent(new MountEvent.Dismount());
+    }
+
+    @SubscribeEvent
+    public void onTimeTrialFailed(TimeTrialEvent.Failed event) {
+        currentMountType = Optional.empty();
+        WynntilsMod.postEvent(new MountEvent.Dismount());
     }
 
     @SubscribeEvent
@@ -127,14 +177,14 @@ public final class MountModel extends Model {
 
     @SubscribeEvent
     public void onActionBarRender(ActionBarRenderEvent event) {
-        if (!hideMountEnergy) return;
-
-        event.setSegmentEnabled(MountEnergySegment.class, false);
+        if (hideMountTraits) {
+            event.setSegmentEnabled(MountTraitsSegment.class, false);
+        }
     }
 
     @SubscribeEvent
     public void onActionBarUpdate(ActionBarUpdatedEvent event) {
-        event.runIfPresentOrElse(MountEnergySegment.class, this::updateMountEnergy, this::clearMountEnergy);
+        event.runIfPresentOrElse(MountTraitsSegment.class, this::updateMountTraits, this::clearMountTraits);
     }
 
     public void tryRideMount(MountChoice mountChoice) {
@@ -231,13 +281,18 @@ public final class MountModel extends Model {
         return currentMountType;
     }
 
-    public void setHideMountEnergy(boolean hide) {
-        hideMountEnergy = hide;
+    public void setHideMountTraits(boolean hide) {
+        hideMountTraits = hide;
     }
 
     public Optional<CappedValue> getCurrentMountEnergy() {
         if (currentMountEnergy == CappedValue.EMPTY) return Optional.empty();
         return Optional.of(currentMountEnergy);
+    }
+
+    public Optional<CappedValue> getCurrentMountToughness() {
+        if (currentMountToughness == CappedValue.EMPTY) return Optional.empty();
+        return Optional.of(currentMountToughness);
     }
 
     private void handleMountItemUse() {
@@ -262,12 +317,14 @@ public final class MountModel extends Model {
                 .collect(Collectors.toMap(MountColorInfo::displayName, mountColorInfo -> mountColorInfo));
     }
 
-    private void updateMountEnergy(MountEnergySegment segment) {
+    private void updateMountTraits(MountTraitsSegment segment) {
         currentMountEnergy = segment.getCappedEnergy();
+        currentMountToughness = segment.getCappedToughness();
     }
 
-    private void clearMountEnergy() {
+    private void clearMountTraits() {
         currentMountEnergy = CappedValue.EMPTY;
+        currentMountToughness = CappedValue.EMPTY;
     }
 
     private void postMountErrorMessage(RideMountStatus status) {

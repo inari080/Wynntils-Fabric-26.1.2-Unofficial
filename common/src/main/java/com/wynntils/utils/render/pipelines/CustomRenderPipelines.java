@@ -34,7 +34,6 @@ public class CustomRenderPipelines extends RenderPipelines {
                     .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
                     .withCull(false)
                     .build());
-
     public static final RenderPipeline POSITION_COLOR_QUAD_PIPELINE =
             register(RenderPipeline.builder(POSITION_COLOR_QUAD_SNIPPET)
                     .withLocation("pipeline/wynntils_position_color_quad")

@@ -34,6 +34,7 @@ import com.wynntils.functions.SocialFunctions;
 import com.wynntils.functions.SpellFunctions;
 import com.wynntils.functions.StatisticFunctions;
 import com.wynntils.functions.StatusEffectFunctions;
+import com.wynntils.functions.TimeTrialFunctions;
 import com.wynntils.functions.WarFunctions;
 import com.wynntils.functions.WorldEventFunctions;
 import com.wynntils.functions.WorldFunctions;
@@ -537,6 +538,8 @@ public final class FunctionManager extends Manager {
         registerFunction(new CharacterFunctions.MirrorImageDurationFunction());
         registerFunction(new CharacterFunctions.MomentumFunction());
         registerFunction(new CharacterFunctions.MomentumPercentFunction());
+        registerFunction(new CharacterFunctions.OnTheBrinkFunction());
+        registerFunction(new CharacterFunctions.OnTheBrinkPercentFunction());
         registerFunction(new CharacterFunctions.OphanimActive());
         registerFunction(new CharacterFunctions.OphanimHealingPercentFunction());
         registerFunction(new CharacterFunctions.OphanimOrb());
@@ -768,6 +771,7 @@ public final class FunctionManager extends Manager {
         registerFunction(new SpellFunctions.GuardianAngelsCountFunction());
         registerFunction(new SpellFunctions.MantleShieldCountFunction());
         registerFunction(new SpellFunctions.BrokenMantleShieldCountFunction());
+        registerFunction(new SpellFunctions.RitualCircleRadiusFunction());
         registerFunction(new SpellFunctions.ShamanMaskFunction());
         registerFunction(new SpellFunctions.ShamanTotemDistanceFunction());
         registerFunction(new SpellFunctions.ShamanTotemLocationFunction());
@@ -794,6 +798,11 @@ public final class FunctionManager extends Manager {
         registerFunction(new StatusEffectFunctions.StatusEffectModifierFunction());
         registerFunction(new StatusEffectFunctions.StatusEffectPrefixFunction());
         registerFunction(new StatusEffectFunctions.StatusEffectsFunction());
+
+        registerFunction(new TimeTrialFunctions.CurrentTrialCheckpointsFunction());
+        registerFunction(new TimeTrialFunctions.CurrentTrialElapsedTimeFunction());
+        registerFunction(new TimeTrialFunctions.CurrentTrialMountTypeFunction());
+        registerFunction(new TimeTrialFunctions.CurrentTrialNameFunction());
 
         registerFunction(new WarFunctions.AuraTimerFunction());
         registerFunction(new WarFunctions.CurrentTowerAttackSpeedFunction());
@@ -827,6 +836,8 @@ public final class FunctionManager extends Manager {
         registerFunction(new WorldFunctions.CurrentTerritoryOwnerFunction());
         registerFunction(new WorldFunctions.CurrentWorldFunction());
         registerFunction(new WorldFunctions.GatheringTotemCountFunction());
+        registerFunction(new WorldFunctions.ClosestGatheringTotemNumberFunction());
+        registerFunction(new WorldFunctions.GatheringTotemSecondsLeftFunction());
         registerFunction(new WorldFunctions.GatheringTotemDistanceFunction());
         registerFunction(new WorldFunctions.GatheringTotemFunction());
         registerFunction(new WorldFunctions.GatheringTotemOwnerFunction());
@@ -834,6 +845,8 @@ public final class FunctionManager extends Manager {
         registerFunction(new WorldFunctions.InMappedAreaFunction());
         registerFunction(new WorldFunctions.InStreamFunction());
         registerFunction(new WorldFunctions.MobTotemCountFunction());
+        registerFunction(new WorldFunctions.ClosestMobTotemNumberFunction());
+        registerFunction(new WorldFunctions.MobTotemSecondsLeftFunction());
         registerFunction(new WorldFunctions.MobTotemDistanceFunction());
         registerFunction(new WorldFunctions.MobTotemFunction());
         registerFunction(new WorldFunctions.MobTotemOwnerFunction());

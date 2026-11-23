@@ -22,6 +22,7 @@ import com.wynntils.mc.event.ContainerClickEvent;
 import com.wynntils.mc.event.SetLocalPlayerVehicleEvent;
 import com.wynntils.mc.event.SetSlotEvent;
 import com.wynntils.models.character.event.CharacterDeathEvent;
+import com.wynntils.models.character.event.CharacterIdSetEvent;
 import com.wynntils.models.character.event.CharacterUpdateEvent;
 import com.wynntils.models.character.type.CharacterGamemode;
 import com.wynntils.models.character.type.ClassType;
@@ -162,6 +163,7 @@ public final class CharacterModel extends Model {
         // Whenever we're leaving a world, clear the current character
         if (e.getOldState() == WorldState.WORLD) {
             hasCharacter = false;
+            id = "-";
             classTypeKnownThisSession = false;
             gamemodesKnownThisSession = false;
         }
@@ -376,15 +378,12 @@ public final class CharacterModel extends Model {
 
         id = idLine.getString();
         WynntilsMod.info("Selected character: " + id);
+        WynntilsMod.postEvent(new CharacterIdSetEvent(id));
         return true;
     }
 
     private String getCharacterString() {
-        return "CharacterInfo{" + "classType="
-                + classType + ", reskinned="
-                + reskinned + ", level="
-                + level + ", id="
-                + id + '}';
+        return "CharacterInfo{" + "classType=" + classType + ", reskinned=" + reskinned + ", level=" + level + '}';
     }
 
     private void parseCharacterFromCharacterMenu(ItemStack characterInfoItem) {

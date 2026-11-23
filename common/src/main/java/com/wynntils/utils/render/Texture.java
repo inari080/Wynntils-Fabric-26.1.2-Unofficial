@@ -18,9 +18,6 @@ public enum Texture {
     BOILING_BLOOD("ability_cooldowns/boiling_blood.png", 18, 18),
     BURIED_LIGHT("ability_cooldowns/buried_light.png", 18, 18),
     BURNING_SIGIL("ability_cooldowns/burning_sigil.png", 18, 18),
-    CHANT_OF_THE_FANATIC("ability_cooldowns/chant_of_the_fanatic.png", 18, 18),
-    CHANT_OF_THE_HERETIC("ability_cooldowns/chant_of_the_heretic.png", 18, 18),
-    CHANT_OF_THE_LUNATIC("ability_cooldowns/chant_of_the_lunatic.png", 18, 18),
     CHILLING_SNARE("ability_cooldowns/chilling_snare.png", 18, 18),
     CLEANSING_BREEZE("ability_cooldowns/cleansing_breeze.png", 18, 18),
     COOLDOWN_BACKGROUND("ability_cooldowns/cooldown_background.png", 22, 22),
@@ -44,6 +41,7 @@ public enum Texture {
     MANTLE_OF_THE_BOVEMISTS("ability_cooldowns/mantle_of_the_bovemists.png", 18, 18),
     MIRAGE("ability_cooldowns/mirage.png", 18, 18),
     MIRROR_IMAGE("ability_cooldowns/mirror_image.png", 18, 18),
+    OVERCHARGE("ability_cooldowns/overcharge.png", 18, 18),
     PARTING_GIFT("ability_cooldowns/parting_gift.png", 18, 18),
     PROVOKE("ability_cooldowns/provoke.png", 18, 18),
     PURIFICATION("ability_cooldowns/purification.png", 18, 18),
@@ -55,6 +53,7 @@ public enum Texture {
     SECOND_CHANCE("ability_cooldowns/second_chance.png", 18, 18),
     SHADOW_DANCE("ability_cooldowns/shadow_dance.png", 18, 18),
     SHADOW_PROJECTION("ability_cooldowns/shadow_projection.png", 18, 18),
+    STRIDES_OF_HERESY("ability_cooldowns/strides_of_heresy.png", 18, 18),
     SUNFLARE("ability_cooldowns/sunflare.png", 18, 18),
     VANISH("ability_cooldowns/vanish.png", 18, 18),
     VIOLENT_VORTEX("ability_cooldowns/violent_vortex.png", 18, 18),
@@ -153,6 +152,7 @@ public enum Texture {
     MINI_QUEST_ICON("icons/activities/mini_quest_icon.png", 22, 22),
     QUEST_ICON("icons/activities/quest_icon.png", 20, 19),
     STORYLINE_QUEST_ICON("icons/activities/storyline_quest_icon.png", 20, 19),
+    TIME_TRIAL("icons/activities/time_trial_icon.png", 24, 24),
     WORLD_EVENT_ICON("icons/activities/world_event_icon.png", 22, 17),
 
     // Config Categories
@@ -451,6 +451,10 @@ public enum Texture {
 
     // region Players
     LEADERBOARD_BADGES("players/leaderboard_badges.png", 855, 54),
+    // endregion
+
+    // region Render
+    WHITE_PIXEL("render/white_pixel.png", 1, 1),
     // endregion
 
     // region Seaskipper
