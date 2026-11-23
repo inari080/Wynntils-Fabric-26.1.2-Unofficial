@@ -26,7 +26,7 @@ public class ShamanMaskOverlay extends TextOverlay {
     private final Config<Boolean> hideMaskTitles = new Config<>(true);
 
     @Persisted
-    private final Config<Boolean> displayNone = new Config<>(false);
+    private final Config<Boolean> displayNone = new Config<>(true);
 
     public ShamanMaskOverlay() {
         super(
