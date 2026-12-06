@@ -90,15 +90,15 @@ public final class ContainerUtils {
     }
 
     public static void pressSwapHandsOnSlot(int containerId, int stateId, int slotIndex, ItemStack carriedItem) {
-        pressKeyOnSlot(containerId, stateId, slotIndex, 40, ClickType.SWAP, carriedItem);
+        pressKeyOnSlot(containerId, stateId, slotIndex, 40, ContainerInput.SWAP, carriedItem);
     }
 
     public static void pressKeyOnSlot(int clickedSlot, int containerId, int buttonNum, List<ItemStack> items) {
-        pressKeyOnSlot(containerId, 0, clickedSlot, buttonNum, ClickType.SWAP, items.get(clickedSlot));
+        pressKeyOnSlot(containerId, 0, clickedSlot, buttonNum, ContainerInput.SWAP, items.get(clickedSlot));
     }
 
     public static void pressKeyOnSlot(
-            int containerId, int stateId, int slotIndex, int buttonNum, ClickType clickType, ItemStack carriedItem) {
+            int containerId, int stateId, int slotIndex, int buttonNum, ContainerInput clickType, ItemStack carriedItem) {
         Int2ObjectMap<HashedStack> changedSlots = new Int2ObjectOpenHashMap<>();
         changedSlots.put(slotIndex, ItemUtils.createHashedItem(new ItemStack(Items.AIR)));
 
@@ -107,7 +107,7 @@ public final class ContainerUtils {
                 stateId,
                 (short) slotIndex,
                 (byte) buttonNum,
-                ContainerInput.SWAP,
+                clickType,
                 changedSlots,
                 ItemUtils.createHashedItem(carriedItem)));
     }

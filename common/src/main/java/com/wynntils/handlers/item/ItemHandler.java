@@ -37,6 +37,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.profiling.Profiler;
@@ -45,7 +46,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -99,7 +100,7 @@ public final class ItemHandler extends Handler {
 
         ItemAnnotation targetAnnotation = ((ItemStackExtension) event.getItemStack()).getAnnotation();
         if (event.getMouseButton() == 1
-                && event.getClickType() == ClickType.PICKUP
+                && event.getContainerInput() == ContainerInput.PICKUP
                 && targetAnnotation instanceof PagedItemProperty
                 && targetAnnotation instanceof PowderedItemProperty) {
             pendingPowderTarget = new PendingPowderTarget(
@@ -238,7 +239,7 @@ public final class ItemHandler extends Handler {
             return;
         }
 
-        if (event.getClickType() == ClickType.SWAP && event.getMouseButton() == 40) {
+        if (event.getContainerInput() == ContainerInput.SWAP && event.getMouseButton() == 40) {
             pagedUpdates.pageChangeRequested(menu.containerId, System.nanoTime());
             return;
         }
@@ -341,7 +342,7 @@ public final class ItemHandler extends Handler {
 
     private boolean isTooltipPlaceholder(ItemStack itemStack) {
         return !itemStack.has(DataComponents.CUSTOM_NAME)
-                && itemStack.getComponentsPatch().get(DataComponents.ITEM_NAME) == null
+                && itemStack.getComponentsPatch().get(DataComponentMap.EMPTY, DataComponents.ITEM_NAME) == null
                 && LoreUtils.getLore(itemStack).isEmpty();
     }
 

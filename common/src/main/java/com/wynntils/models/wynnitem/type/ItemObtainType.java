@@ -34,7 +34,6 @@ public enum ItemObtainType {
     NORMAL_MOB_DROP("normalMobDrop", "Normal Mob Drops"),
     RARE_MOB_REGION("rareMobDropRegion", "Rare Mobs in"),
     SPECIFIC_MOB_DROP("specificMobDrop", "Specific Mob Drop"),
-    TIME_TRIAL("timeTrial", "Time Trial"),
     TINKERING("tinkering", "Tinkering"),
     WORLD_EVENT("worldEvent", "World Event"),
 

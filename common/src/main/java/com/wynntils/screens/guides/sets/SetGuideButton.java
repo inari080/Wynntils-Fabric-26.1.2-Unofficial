@@ -128,11 +128,9 @@ public class SetGuideButton extends GuideButton {
     }
 
     @Override
-    @Override
     protected void renderTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         if (generatedTooltip == null) {
             generatedTooltip = buildTooltip();
-        }
         }
 
         guiGraphics.setTooltipForNextFrame(

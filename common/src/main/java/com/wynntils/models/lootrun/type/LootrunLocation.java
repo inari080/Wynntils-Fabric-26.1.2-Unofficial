@@ -43,5 +43,4 @@ public enum LootrunLocation {
         WynntilsMod.warn("Unknown lootrun location at " + blockPos);
         return UNKNOWN;
     }
->>>>>>> upstream/main
 }

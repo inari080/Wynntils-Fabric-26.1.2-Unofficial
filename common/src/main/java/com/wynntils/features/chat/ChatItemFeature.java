@@ -345,8 +345,8 @@ public class ChatItemFeature extends Feature {
         if (!(clicked.getClickEvent() instanceof ClickEvent.Custom click)
                 || !click.id().equals(CHANGE_ITEM_PAGE)) return;
 
-        if (clicked.getHoverEvent() instanceof HoverEvent.ShowItem(ItemStack item)
-                && item instanceof FakeItemStack itemStack) {
+        if (clicked.getHoverEvent() instanceof HoverEvent.ShowItem(ItemStackTemplate item)
+                && item.create() instanceof FakeItemStack itemStack) {
             itemStack.cyclePage();
             event.setCanceled(true);
         }

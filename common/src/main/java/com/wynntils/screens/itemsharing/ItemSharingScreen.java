@@ -197,7 +197,6 @@ public final class ItemSharingScreen extends WynntilsScreen {
                 tooltipX,
                 centerY);
     }
-    }
 
     private void refreshPreview() {
         if (parsingMessage != null) {

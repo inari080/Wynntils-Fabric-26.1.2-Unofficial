@@ -23,7 +23,7 @@ import java.util.Set;
 import net.minecraft.client.Camera;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -281,43 +281,43 @@ public final class LootrunRenderer {
                 .addVertex(matrix, pos1.x, pos1.y, pos1.z)
                 .setUv(0, 1)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos2.x, pos2.y, pos2.z)
                 .setUv(0, 0)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos3.x, pos3.y, pos3.z)
                 .setUv(1, 0)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos4.x, pos4.y, pos4.z)
                 .setUv(1, 1)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
 
         // The text pipeline culls back faces, so add the other side too
         vertexConsumer
                 .addVertex(matrix, pos4.x, pos4.y, pos4.z)
                 .setUv(1, 1)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos3.x, pos3.y, pos3.z)
                 .setUv(1, 0)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos2.x, pos2.y, pos2.z)
                 .setUv(0, 0)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
         vertexConsumer
                 .addVertex(matrix, pos1.x, pos1.y, pos1.z)
                 .setUv(0, 1)
                 .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+                .setLight(LightCoordsUtil.FULL_BRIGHT);
     }
 }
