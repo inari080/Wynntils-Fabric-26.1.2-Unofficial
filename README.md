@@ -1,6 +1,6 @@
-# Wynntils 4.2.13 — unofficial Fabric port for Minecraft 26.1.2
+# Wynntils 4.2.19 — unofficial Fabric port for Minecraft 26.1.2
 
-**日本語案内:** Wynntils 4.2.13をMinecraft 26.1.2 / Fabric向けに移植した非公式ビルドです。Team Wynntilsとは無関係で、公式版としてサポートされているものではありません。
+**日本語案内:** Wynntils 4.2.19をMinecraft 26.1.2 / Fabric向けに移植した非公式ビルドです。Team Wynntilsとは無関係で、公式版としてサポートされているものではありません。
 
 ## 状況
 
@@ -26,7 +26,7 @@ macOS / Linux:
 ./gradlew :fabric:shadowJar --no-daemon
 ```
 
-4. `fabric/build/libs/` に生成された `wynntils-4.2.13-fabric+MC-26.1.2.jar` を、Minecraft 26.1.2 / Fabric Loaderのプロファイルにある `mods` フォルダーへ入れます。
+4. `fabric/build/libs/` に生成された `wynntils-4.2.19-fabric+MC-26.1.2.jar` を、Minecraft 26.1.2 / Fabric Loaderのプロファイルにある `mods` フォルダーへ入れます。
 5. 既存のWynntils JARがある場合は重複を避けるため置き換え、Fabricプロファイルで起動します。
 
 ## 不具合の報告
@@ -35,7 +35,7 @@ macOS / Linux:
 
 ## 変更点
 
-Minecraft 26.1.2向けにFabricのビルド設定、Mixinの注入先、Access Widenerの登録、リソースパック読み込み処理などを調整しています。GitHub ActionsでFabric JARのビルドを確認しています。
+Minecraft 26.1.2向けにFabricのビルド設定、Mixinの注入先、Access Widenerの登録、リソースパック読み込み処理などを調整しています。また、シャーマン（リチュアリスト）の仮面オーバーレイについて、未装着時に `None mask` を表示し、暗転＋長距離テレポート時などに自動でリセットする改善を含んでいます。GitHub ActionsでFabric JARのビルドを確認しています。
 
 ## ライセンスとクレジット
 
@@ -47,4 +47,4 @@ WynntilsはGNU Lesser General Public License v3.0 onlyでライセンスされ�
 
 ## English summary
 
-Unofficial Fabric port of Wynntils 4.2.13 for Minecraft 26.1.2. It has been launched and used for normal Wynncraft gameplay, but not every feature has been exhaustively tested. A preview JAR is available from the [latest GitHub Releases page](https://github.com/inari080/Wynntils-Fabric-26.1.2-Unofficial/releases); build from source with Java 25 using `:fabric:shadowJar`. See the Japanese instructions above. This project is not affiliated with Team Wynntils; see the upstream repository and included LGPL-3.0-only license for attribution and license terms.
+Unofficial Fabric port of Wynntils 4.2.19 for Minecraft 26.1.2. It has been launched and used for normal Wynncraft gameplay, but not every feature has been exhaustively tested. A preview JAR is available from the [latest GitHub Releases page](https://github.com/inari080/Wynntils-Fabric-26.1.2-Unofficial/releases); build from source with Java 25 using `:fabric:shadowJar`. See the Japanese instructions above. This project is not affiliated with Team Wynntils; see the upstream repository and included LGPL-3.0-only license for attribution and license terms.
